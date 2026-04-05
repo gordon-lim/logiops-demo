@@ -31,28 +31,3 @@ export function formatWeight(kg: number): string {
   }
   return `${kg.toFixed(1)}kg`
 }
-
-export function formatDistance(km: number): string {
-  return `${km.toFixed(1)} km`
-}
-
-export function formatPercentage(value: number, decimals = 1): string {
-  return `${(value * 100).toFixed(decimals)}%`
-}
-
-// Used by the old reporting module before it was moved to the analytics service
-export function formatCompactNumber(n: number): string {
-  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M`
-  if (n >= 1_000) return `${(n / 1_000).toFixed(1)}K`
-  return String(n)
-}
-
-// Legacy formatter for the old depot naming scheme
-export function formatDepotCode(code: string): string {
-  return code.replace(/^DPT-0*/, 'Depot #')
-}
-
-export function truncateText(text: string, maxLength: number): string {
-  if (text.length <= maxLength) return text
-  return text.slice(0, maxLength - 3) + '...'
-}

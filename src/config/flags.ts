@@ -11,9 +11,6 @@ export const featureFlags = {
   /** Rolled out in Q1 2024. New route optimization engine. */
   enableNewRoutePlanner: true,
 
-  /** Legacy shipment timeline - replaced by ShipmentTracker in v1.3 */
-  showLegacyShipmentTimeline: false,
-
   /** Warehouse V2 table with inline editing. Still in gradual rollout. */
   useWarehouseV2Table: true,
 
@@ -29,6 +26,3 @@ export const featureFlags = {
   /** Real-time GPS tracking overlay on route maps */
   enableRealtimeTracking: true,
 } as const
-
-export type FeatureFlags = typeof featureFlags
-export type FlagName = keyof FeatureFlags

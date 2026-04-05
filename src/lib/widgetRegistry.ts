@@ -16,10 +16,6 @@ export function getWidget(id: string): WidgetDefinition | undefined {
   return registry[id]
 }
 
-export function getAllWidgets(): Record<string, WidgetDefinition> {
-  return { ...registry }
-}
-
 // Register built-in widgets
 registerWidget('shipment-summary', {
   component: lazy(() => import('../components/ShipmentSummaryWidget')),

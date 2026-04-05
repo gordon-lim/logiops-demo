@@ -2,8 +2,6 @@ import { useParams } from 'react-router-dom'
 import StatusBadge from '../../components/StatusBadge'
 import { useDocumentTitle } from '../../lib/hooks'
 import { formatDate, formatCurrency, formatWeight } from '../../lib/formatters'
-import { featureFlags } from '../../config/flags'
-import LegacyShipmentTimeline from '../../legacy/LegacyShipmentTimeline'
 import ShipmentTracker from './ShipmentTracker'
 
 export default function ShipmentDetail() {
@@ -60,11 +58,7 @@ export default function ShipmentDetail() {
         </p>
       </div>
 
-      {featureFlags.showLegacyShipmentTimeline ? (
-        <LegacyShipmentTimeline shipmentId={shipment.id} />
-      ) : (
-        <ShipmentTracker shipmentId={shipment.id} />
-      )}
+      <ShipmentTracker shipmentId={shipment.id} />
 
       {shipment.notes && (
         <div className="card">
